@@ -1,9 +1,11 @@
 """Peta tutupan lahan 2000/2016 dengan air dikunci ke tahun 2025.
 
 Peta dasar = keluaran `anchor2025_spektral` (gap fill + penyelarasan 2000/2016
-terhadap acuan 2025), bukan peta sieved mentah. Yang ditambahkan hanya satu
-aturan: setiap piksel yang merupakan badan air pada peta 2025 dan masih
-berkelas 1-4 pada peta 2000/2016 ditimpa menjadi badan air.
+terhadap acuan 2025), bukan peta sieved mentah. Peta masukan harus sudah
+ditambal koridor sungai oleh `tambal_sungai_analisis.py`; tanpa tambalan itu
+grid valid hanya 870.059 piksel. Yang ditambahkan hanya satu aturan: setiap
+piksel yang merupakan badan air pada peta 2025 dan masih berkelas 1-4 pada
+peta 2000/2016 ditimpa menjadi badan air.
 
 Alasan: pada komposit 2016 danau SM GSK sebagian terbaca sebagai tanah
 terbuka/vegetasi, sehingga luas air 2016 jatuh ke 2.092,32 ha dan danau

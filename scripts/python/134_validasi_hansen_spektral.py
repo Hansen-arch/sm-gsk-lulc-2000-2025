@@ -1,9 +1,9 @@
 """Bandingkan deforestasi peta mundur spektral dengan Hansen GFC per periode.
 
 Sama dengan `39_validasi_hansen_epoch.py`, hanya petanya yang berbeda:
-2000 dan 2016 memakai hasil klasifikasi mundur ber-anchor 2025 (varian bukti
-spektral), 2025 tetap peta sieved (anchor). Dengan begitu angka pada Tabel 20
-naskah duplikat sepadan dengan Tabel 6-12 yang juga memakai peta yang sama.
+2000 dan 2016 memakai hasil klasifikasi mundur ber-anchor 2025, sedangkan
+2025 memakai peta final bila tersedia. Peta final penting karena tambalan
+koridor sungai mengubah grid valid dari 870.059 menjadi 871.436 piksel.
 
 Hansen v1.12 menyediakan lossyear 1-24 (2001-2024), jadi:
   2000-2016 -> lossyear 1-16   (2001-2016)
@@ -14,7 +14,7 @@ Hansen dibatasi pada piksel yang peta awal periode klasifikasikan sebagai
 Tutupan pohon, supaya yang dibandingkan benar-benar kehilangan hutan dan
 bukan gangguan di kelas lain.
 
-Keluaran: 06_Results/Accuracy_Reports/validasi_hansen_spektral.csv
+Keluaran: 06_Results/Accuracy_Reports/validasi_hansen_<SUMBERS>.csv
 
 Jalankan:
   PROJ_DATA=/home/hans/miniconda3/envs/geo/share/proj \
