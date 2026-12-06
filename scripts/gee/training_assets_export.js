@@ -7,8 +7,8 @@
 // table asset: projects/loyal-aileron-473318-c6/assets/train_<class>_<epoch>
 //
 // HOW TO RUN (one-time, ~2 minutes):
-//   1. Open your v16.0 script in the Code Editor (so the geometry
-//      imports hutan_2000 ... air_2025 are loaded).
+//   1. Open the classification script in the Code Editor (so the
+//      geometry imports hutan_2000 ... air_2025 are loaded).
 //   2. Paste this snippet at the BOTTOM of the script and Run.
 //   3. Open the Tasks tab -> run all generated tasks (no config
 //      needed, they target the project asset root directly).
@@ -27,7 +27,7 @@ var CLASSES = [
   {key: 'terbuka',     v: 4, name: 'Terbuka'},
   {key: 'air',         v: 5, name: 'Air'}
 ];
-var EPOCHS = ['2000', '2015', '2025'];
+var EPOCHS = ['2000', '2016', '2025'];
 
 var nTasks = 0, nMissing = 0;
 

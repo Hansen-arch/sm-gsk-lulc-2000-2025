@@ -64,15 +64,13 @@ def peta_epoch(epoch):
                         'lulc_%s_dzetsaka_anchor2025_spektral.tif' % epoch)
 
 
-def wilson(k, n):
+def normal_interval(k, n):
+    """Interval normal (Wald) 95%, sesuai Methods: piksel dianggap independen."""
     if n == 0:
         return float('nan'), float('nan')
-    z = 1.96
     p = k / n
-    den = 1 + z * z / n
-    tengah = (p + z * z / (2 * n)) / den
-    setengah = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
-    return (tengah - setengah) * 100, (tengah + setengah) * 100
+    setengah = 1.96 * math.sqrt(p * (1 - p) / n)
+    return (p - setengah) * 100, (p + setengah) * 100
 
 
 def baca(peta):
@@ -108,7 +106,7 @@ def main():
         recall = both / (both + hanya_hansen) if (both + hanya_hansen) else float('nan')
         f1 = (2 * presisi * recall / (presisi + recall)
               if presisi + recall > 0 else float('nan'))
-        lo, hi = wilson(sesuai, n)
+        lo, hi = normal_interval(sesuai, n)
 
         baris.append({
             'periode': nama,

@@ -166,9 +166,9 @@ def hitung_perubahan(a, b):
     return m, deforestasi, gain, neto, float(valid.sum()) * PIXEL_HA
 
 
-def puyravaud(awal, akhir, tahun):
-    """Laju perubahan tahunan Puyravaud (2003)."""
-    return 100.0 * (np.log(akhir) - np.log(awal)) / tahun
+def cagr(awal, akhir, tahun):
+    """Laju majemuk tahunan: (A2/A1)^(1/t) - 1, sesuai Methods."""
+    return 100.0 * ((akhir / awal) ** (1.0 / tahun) - 1)
 
 
 def main():
@@ -231,7 +231,7 @@ def main():
                      'luas_akhir_ha': round(hutan[b], 2),
                      'perubahan_ha': round(hutan[b] - hutan[a], 2),
                      'laju_absolut_ha_per_tahun': round((hutan[b] - hutan[a]) / tahun, 2),
-                     'laju_persen_per_tahun': round(puyravaud(hutan[a], hutan[b], tahun), 4),
+                     'laju_persen_per_tahun': round(cagr(hutan[a], hutan[b], tahun), 4),
                      'laju_relatif_persen_periode': round(100.0 * (hutan[b] - hutan[a]) / hutan[a], 2)})
     rates = pd.DataFrame(laju)
     rates.to_csv(os.path.join(OUT_STAT, 'deforestation_rate_%s.csv' % SUFIKS),

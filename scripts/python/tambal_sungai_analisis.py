@@ -102,8 +102,9 @@ def hitung_perubahan(a, b):
     return m, deforestasi, gain, float(gain - deforestasi), float(valid.sum()) * PIXEL_HA
 
 
-def puyravaud(awal, akhir, tahun):
-    return 100.0 * (np.log(akhir) - np.log(awal)) / tahun
+def cagr(awal, akhir, tahun):
+    """Laju majemuk tahunan: (A2/A1)^(1/t) - 1."""
+    return 100.0 * ((akhir / awal) ** (1.0 / tahun) - 1)
 
 
 def statistik(classes):
@@ -138,22 +139,20 @@ def statistik(classes):
                      "luas_akhir_ha": round(hutan[b], 2),
                      "perubahan_ha": round(hutan[b] - hutan[a], 2),
                      "laju_absolut_ha_per_tahun": round((hutan[b] - hutan[a]) / tahun, 2),
-                     "laju_persen_per_tahun": round(puyravaud(hutan[a], hutan[b], tahun), 4),
+                     "laju_persen_per_tahun": round(cagr(hutan[a], hutan[b], tahun), 4),
                      "laju_relatif_persen_periode": round(100.0 * (hutan[b] - hutan[a]) / hutan[a], 2)})
     rates = pd.DataFrame(laju)
     rates.to_csv(STAT / "deforestation_rate_kunci_irisan.csv", index=False)
     return area, change, rates
 
 
-def wilson(k, n):
+def normal_interval(k, n):
+    """Interval normal (Wald) 95%; piksel dianggap independen."""
     if n == 0:
         return float("nan"), float("nan")
-    z = 1.96
     p = k / n
-    den = 1 + z * z / n
-    tengah = (p + z * z / (2 * n)) / den
-    setengah = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
-    return (tengah - setengah) * 100, (tengah + setengah) * 100
+    setengah = 1.96 * math.sqrt(p * (1 - p) / n)
+    return (p - setengah) * 100, (p + setengah) * 100
 
 
 def validasi(classes):
@@ -188,7 +187,7 @@ def validasi(classes):
         presisi = both / (both + hanya_peta) if (both + hanya_peta) else float("nan")
         recall = both / (both + hanya_hansen) if (both + hanya_hansen) else float("nan")
         f1 = 2 * presisi * recall / (presisi + recall) if presisi + recall > 0 else float("nan")
-        lo, hi = wilson(sesuai, n)
+        lo, hi = normal_interval(sesuai, n)
 
         baris.append({"periode": nama, "tahun_hansen": rentang, "piksel_valid": n,
                       "peta_deforestasi_ha": round((both + hanya_peta) * PIXEL_HA, 2),

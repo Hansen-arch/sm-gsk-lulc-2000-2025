@@ -18,8 +18,8 @@ Keluaran (prefiks SPK supaya tidak tercampur produk sieved biasa):
 
 Konvensi transisi sama dengan `22_change_dzetsaka.py`: 1 tetap, 2 perubahan
 antar kelas bukan hutan, 4 deforestasi (tutupan pohon -> bukan), 5 pertambahan
-tutupan pohon; nodata 255. Laju deforestasi memakai Puyravaud (2003),
-r = (1/dt) * ln(A2/A1).
+tutupan pohon; nodata 255. Laju relatif memakai laju majemuk tahunan,
+r = (A2/A1)^(1/dt) - 1, sesuai Methods.
 
 Jalankan:
   PROJ_DATA=/home/hans/miniconda3/envs/geo/share/proj \
@@ -189,7 +189,8 @@ def plot_transition(period, transition):
     plt.close(fig)
 
 
-def puyravaud(area_by_epoch):
+def cagr(area_by_epoch):
+    """Laju majemuk tahunan: (A2/A1)^(1/t) - 1, sesuai Methods."""
     rows = []
     for ep_from, ep_to in PERIODS:
         a1, a2 = area_by_epoch[ep_from], area_by_epoch[ep_to]
@@ -198,7 +199,7 @@ def puyravaud(area_by_epoch):
                      'luas_awal_ha': round(a1, 2), 'luas_akhir_ha': round(a2, 2),
                      'perubahan_ha': round(a2 - a1, 2),
                      'laju_absolut_ha_per_tahun': round((a2 - a1) / dt, 2),
-                     'laju_persen_per_tahun': round((1.0 / dt) * np.log(a2 / a1) * 100, 4),
+                     'laju_persen_per_tahun': round(((a2 / a1) ** (1.0 / dt) - 1) * 100, 4),
                      'laju_relatif_persen_periode': round((a2 / a1 - 1) * 100, 2)})
     return pd.DataFrame(rows)
 
@@ -223,7 +224,7 @@ def main():
 
     area_by_epoch = {e: float(area[(area['epoch'] == e) & (area['kelas'] == 1)]['luas_ha'].iloc[0])
                      for e in EPOCHS}
-    rates = puyravaud(area_by_epoch)
+    rates = cagr(area_by_epoch)
     rates.to_csv(os.path.join(STAT_DIR,
                               'deforestation_rate_dzetsaka_spektral.csv'), index=False)
     pd.DataFrame(rows).to_csv(
