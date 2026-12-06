@@ -53,8 +53,13 @@ PERIODE = [
 
 
 def peta_epoch(epoch):
-    """2025 = anchor (sieved), 2000/2016 = klasifikasi mundur spektral."""
+    """2025 = peta final bila ada; 2000/2016 = klasifikasi mundur spektral."""
     if epoch == '2025':
+        final = os.path.join(
+            OUT_PETA,
+            'lulc_2025_dzetsaka_anchor2025_spektral_%s.tif' % SUMBERS)
+        if SUMBERS != 'spektral' and os.path.exists(final):
+            return final
         return os.path.join(MAPS, 'lulc_2025_dzetsaka_aoi_sieved.tif')
     if SUMBERS in ('kunci_air', 'kunci_irisan'):
         return os.path.join(
