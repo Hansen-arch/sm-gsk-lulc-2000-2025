@@ -15,7 +15,7 @@ Catatan: operasi ini memindahkan piksel, jadi luas Tanah Terbuka dan Vegetasi
 Rendah 2000/2016 ikut berkurang (2000: 948,78 ha tanah terbuka; 2016:
 3.058,38 ha). Angka tabel dan naskah harus memakai keluaran skrip ini.
 
-Dua aturan (argumen --aturan):
+Dua aturan (argumen --aturan, bawaan irisan):
   acuan2025  air 2025 ditimpa ke 2000 dan 2016 (versi naskah 2026-11-10)
   irisan     2000 dan 2025 dibiarkan; 2016 ditambal hanya dengan air yang
              disepakati kedua periode pembanding (2000 ∩ 2025). Dipakai
@@ -174,7 +174,7 @@ def cagr(awal, akhir, tahun):
 def main():
     global ATURAN, SUFIKS, OUT, OUT_PETA, OUT_STAT
     ap = argparse.ArgumentParser()
-    ap.add_argument('--aturan', choices=sorted(FOLDER), default='acuan2025')
+    ap.add_argument('--aturan', choices=sorted(FOLDER), default='irisan')
     args = ap.parse_args()
     ATURAN = args.aturan
     OUT = os.path.join(ROOT, FOLDER[ATURAN][0])

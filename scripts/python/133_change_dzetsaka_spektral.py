@@ -1,5 +1,8 @@
 """Statistik luas dan deteksi perubahan dari peta klasifikasi mundur spektral.
 
+Varian spektral ini bukan angka final artikel. Angka final memakai aturan
+kunci irisan dan dihasilkan oleh `137_peta_kunci_air_dan_statistik.py`.
+
 Masukan (peta anchor 2025, varian bukti spektral langsung):
   05_Processing/dzetsaka/maps/lulc_2000_dzetsaka_anchor2025_spektral.tif
   05_Processing/dzetsaka/maps/lulc_2016_dzetsaka_anchor2025_spektral.tif

@@ -1235,7 +1235,7 @@ function exportEverything() {
 
 panel.add(section('Ekspor', [
   label('Epoch terpilih', '10px', true),
-  button('Ekspor komposit (7 band)', function () {
+  button('Ekspor komposit (8 band)', function () {
     exportComposite(epochSelect.getValue());
   }, 'primary'),
   button('Ekspor indeks (5 band)', function () {

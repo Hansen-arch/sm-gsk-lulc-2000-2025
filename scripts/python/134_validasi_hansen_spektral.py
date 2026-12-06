@@ -35,7 +35,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
 MAPS = os.path.join(ROOT, '05_Processing', 'dzetsaka', 'maps')
 # SUMBERS: spektral | kunci_air (folder 11, aturan acuan 2025) |
 #          kunci_irisan (folder 12, aturan kunci irisan 2000 ∩ 2025)
-SUMBERS = os.environ.get('SUMBERS', 'spektral')
+SUMBERS = os.environ.get('SUMBERS', 'kunci_irisan')
 Basis = {'spektral': '11_Mundur_Spektral', 'kunci_air': '11_Mundur_Spektral',
          'kunci_irisan': '12_Kunci_Irisan'}
 OUT_PETA = os.path.join(ROOT, Basis.get(SUMBERS, '11_Mundur_Spektral'), 'peta')
